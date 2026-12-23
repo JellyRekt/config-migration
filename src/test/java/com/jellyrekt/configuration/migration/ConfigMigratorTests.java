@@ -85,5 +85,35 @@ class ConfigMigratorTests {
 
         assertEquals(1, versionSeenBySecondMigration[0]);
     }
+
+    @Test
+    void migrate_rejects_a_config_newer_than_the_newest_migration_and_leaves_it_unchanged() {
+        var config = new MemoryConfiguration();
+        config.set("config-version", 3);
+        config.set("setting", "value");
+        var applied = new boolean[]{false};
+        var migrator = ConfigMigrator.builder("config-version")
+                .addNext(c -> applied[0] = true)
+                .addNext(c -> applied[0] = true)
+                .build();
+
+        var thrown = assertThrows(IllegalStateException.class, () -> migrator.migrate(config));
+
+        assertEquals("config-version is 3, but the newest version this migrator knows is 2", thrown.getMessage());
+        assertFalse(applied[0]);
+        assertEquals(3, config.getInt("config-version"));
+        assertEquals("value", config.getString("setting"));
+    }
+
+    @Test
+    void migrate_without_migrations_rejects_any_version_above_zero() {
+        var config = new MemoryConfiguration();
+        config.set("config-version", 1);
+        var migrator = ConfigMigrator.builder("config-version").build();
+
+        var thrown = assertThrows(IllegalStateException.class, () -> migrator.migrate(config));
+
+        assertEquals("config-version is 1, but the newest version this migrator knows is 0", thrown.getMessage());
+    }
 }
 
