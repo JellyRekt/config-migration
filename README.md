@@ -27,7 +27,7 @@ Until 1.0.0 is released, the snapshot comes from Maven Central's snapshot reposi
 
 ## Shading
 
-Bundle the library into your plugin jar, and **relocate it**. Plugins on a server share one class path. If two plugins each bundle `com.jellyrekt.configuration.migration` without relocating it, one loads the other's copy, which can be a different version.
+Bundle the library into your plugin jar and relocate it.
 
 ```xml
 <plugin>
