@@ -16,14 +16,31 @@ public class ConfigMigrator {
         this.migrations = migrations;
     }
 
+    /**
+     * Applies, in order, every registered migration newer than the config's version, recording each
+     * version reached at the version path. Saving the config is left to the caller.
+     *
+     * @throws IllegalStateException if the config's version is newer than the newest registered
+     *         migration; the config is left unchanged
+     */
     public void migrate(Configuration config) {
         int currentVersion = config.getInt(versionPath, 0);
+        rejectNewerThanKnown(currentVersion);
         for (RegisteredConfigMigration registered : migrations) {
             if (currentVersion < registered.targetVersion()) {
                 registered.migration().apply(config);
                 config.set(versionPath, registered.targetVersion());
                 currentVersion = registered.targetVersion();
             }
+        }
+    }
+
+    private void rejectNewerThanKnown(int currentVersion) {
+        int newestVersion = migrations.size();
+        if (currentVersion > newestVersion) {
+            throw new IllegalStateException(String.format(
+                    "%s is %d, but the newest version this migrator knows is %d",
+                    versionPath, currentVersion, newestVersion));
         }
     }
 
