@@ -10,11 +10,12 @@ Requires Java 16 or later, so it runs on servers from Spigot 1.16.5 on.
 <dependency>
     <groupId>com.jellyrekt</groupId>
     <artifactId>config-migration</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
-Until 1.0.0 is released, the snapshot comes from Maven Central's snapshot repository:
+Releases are on Maven Central, so no extra repository is needed. Snapshots of unreleased work come
+from Maven Central's snapshot repository:
 
 ```xml
 <repository>
