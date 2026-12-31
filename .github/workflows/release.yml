@@ -40,21 +40,9 @@ jobs:
           sed -i "s|^    <version>$snapshot</version>|    <version>$version</version>|" pom.xml
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: ./.github/actions/maven
         with:
-          java-version: '17'
-          distribution: temurin
-          server-id: central
-          server-username: CENTRAL_USERNAME
-          server-password: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
-
-      - name: Use Maven 3.9.11
-        run: |
-          curl -fsSL https://archive.apache.org/dist/maven/maven-3/3.9.11/binaries/apache-maven-3.9.11-bin.tar.gz | tar xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/apache-maven-3.9.11/bin" >> "$GITHUB_PATH"
 
       - name: Verify
         run: mvn --batch-mode verify
