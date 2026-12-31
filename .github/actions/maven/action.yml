@@ -22,7 +22,7 @@ runs:
   using: composite
   steps:
     - name: Set up Java
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v6
       with:
         java-version: ${{ inputs.java-version }}
         distribution: temurin
@@ -35,7 +35,7 @@ runs:
         gpg-private-key: ${{ inputs.gpg-private-key }}
         # setup-java writes the signing profile whenever it is given a passphrase variable,
         # key or no key, so this has to follow the key rather than always being set.
-        gpg-passphrase: ${{ inputs.gpg-private-key && 'MAVEN_GPG_PASSPHRASE' || '' }}
+        gpg-passphrase-env-var: ${{ inputs.gpg-private-key && 'MAVEN_GPG_PASSPHRASE' || '' }}
 
     - name: Use Maven ${{ inputs.maven-version }}
       shell: bash
