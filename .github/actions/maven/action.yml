@@ -30,8 +30,8 @@ runs:
         # in a workflow that never deploys. That is what lets every workflow here share one
         # setup, leaving the signing key as the only difference between them.
         server-id: central
-        server-username: CENTRAL_USERNAME
-        server-password: CENTRAL_PASSWORD
+        server-username-env-var: CENTRAL_USERNAME
+        server-password-env-var: CENTRAL_PASSWORD
         gpg-private-key: ${{ inputs.gpg-private-key }}
         # setup-java writes the signing profile whenever it is given a passphrase variable,
         # key or no key, so this has to follow the key rather than always being set.
